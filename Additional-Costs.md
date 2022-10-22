@@ -1,6 +1,8 @@
 Additional Costs
 Add a template as additional costs, and PriceAnalyzer will also evaluate changes in grid price. This example is from MøreNett, where the Gridprice is cheaper at night:
 
+
+```
 {%set hour = now().hour%}
 {%set extra = 0.01%}
 {%set price = extra%}
@@ -10,13 +12,14 @@ Add a template as additional costs, and PriceAnalyzer will also evaluate changes
   {%set price = price + 0.2125 %}
 {% endif %}
 {{price | round(4)}}
+
+```
+
 Example for adding the difference between day and night for the grid price tariff for Tensio:
 
-{%set hour = now().hour%}
-{%if hour > 21 or hour < 6%}
-  {{ 0.01 }}
-{%else%}
-  {{0.0787 + 0.01 }}
-{% endif %}
-
-### Debug loggning
+`{%set hour = now().hour%}`
+`{%if hour > 21 or hour < 6%}`
+  `{{ 0.01 }}`
+`{%else%}`
+  `{{0.0787 + 0.01 }}`
+`{% endif %}`
