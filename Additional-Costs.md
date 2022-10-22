@@ -17,9 +17,11 @@ Add a template as additional costs, and PriceAnalyzer will also evaluate changes
 
 Example for adding the difference between day and night for the grid price tariff for Tensio:
 
-`{%set hour = now().hour%}`
-`{%if hour > 21 or hour < 6%}`
-  `{{ 0.01 }}`
-`{%else%}`
-  `{{0.0787 + 0.01 }}`
-`{% endif %}`
+```
+{%set hour = now().hour%}`
+{%if hour > 21 or hour < 6%}`
+  {{ 0.01 }}`
+{%else%}`
+  {{0.0787 + 0.01 }}`
+{% endif %}`
+```
