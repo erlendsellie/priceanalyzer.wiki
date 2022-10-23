@@ -26,8 +26,8 @@ Example for adding the difference between day and night for the grid price tarif
 {% endif %}
 ```
 
-```
 Example for Agder Energi:
+```
 {%set hour = now().hour%}
 {%set extra = 0.01%}
 {%set price = extra%}
