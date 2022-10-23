@@ -1,7 +1,10 @@
 ## PriceAnalyzer Temperature Correction
 
+Shows when PriceAnalyzer intends to save, and when to boosts for today and tomorrow, with Nordpool-prices and additional costs.
+
 ![image](https://user-images.githubusercontent.com/18458417/197388506-d623cb01-141d-4e44-b384-5a3aa21975a0.png)
 
+```
 type: custom:apexcharts-card
 update_interval: 5min
 header:
@@ -173,7 +176,7 @@ series:
         return today.concat(tomorrow);
       }
       return today;
-
+```
 ## Hot Water Heater chart
 
 Displays the calculated setpoint for the hot water heater, with the price from Nordpool, power usage from the hot water tank, and temperature in the hot water tank.
