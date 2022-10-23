@@ -38,3 +38,19 @@ Example for Agder Energi:
 {% endif %}
 {{price | round(4)}}
 ```
+
+
+Example for Elvia:
+```
+{%set hour = now().hour%}
+{%set isWeekend = now().isoweekday() > 5%}
+{%set extra = 0.01%}
+{%set price = extra%}
+{%set hour = 6%}
+{%if hour >= 22 or hour < 6 or isWeekend %}
+  {%set price = price + 0.3685 %}
+{%else%}
+  {%set price = price + 0.4310 %}
+{% endif %}
+{{price | round(4)}}
+```
