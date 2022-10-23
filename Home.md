@@ -60,3 +60,4 @@ The config can also be configured as binary on/off, if you don't have a temperat
 }
 ```
 Keep in mind that without temperature sensors on the heater, a cold shower can occur.
+The blueprint will also not work for this setup, at the moment.
