@@ -14,18 +14,18 @@ Use this blueprint for the hot water heater sensor:
 Example Generic Thermostat for Hot Water Heater:
 
 ```
-  climate:
-    - platform: generic_thermostat
-      name: Varmtvannsbereder
-      heater: switch.varmtvannsbereder
-      target_sensor: sensor.vvb_calculated
-      min_temp: 40
-      max_temp: 80
-      precision: 1
-      hot_tolerance: 1
-      cold_tolerance: 1
-      min_cycle_duration:
-        minutes: 10
+climate:
+  - platform: generic_thermostat
+    name: Varmtvannsbereder
+    heater: switch.varmtvannsbereder
+    target_sensor: sensor.vvb_calculated
+    min_temp: 40
+    max_temp: 80
+    precision: 1
+    hot_tolerance: 1
+    cold_tolerance: 1
+    min_cycle_duration:
+      minutes: 10
 
 ```
 
