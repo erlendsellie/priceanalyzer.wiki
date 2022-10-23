@@ -65,7 +65,7 @@ series:
       return today;
   - entity: sensor.priceanalyzer
     yaxis_id: binary
-    name: Save
+    name: Boost
     type: area
     curve: stepline
     color: '#00360e'
@@ -87,7 +87,7 @@ series:
       return today;
   - entity: sensor.priceanalyzer
     yaxis_id: binary
-    name: Boost
+    name: Save
     type: area
     curve: stepline
     color: '#4f0500'
@@ -176,6 +176,7 @@ series:
         return today.concat(tomorrow);
       }
       return today;
+
 ```
 ## Hot Water Heater chart
 
