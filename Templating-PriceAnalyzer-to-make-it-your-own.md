@@ -26,7 +26,7 @@ This might not suit your needs, but is an example of whats possible.
 ```
 template:
   - sensor:
-      - name: "brightnessforbathroomlights"
+      - name: "PriceAnalyzer Custom"
         unit_of_measurement: "C"
         state: >-
             {%set analyzer = states.sensor.priceanalyzer%}
@@ -48,3 +48,14 @@ template:
 
 
 ### Dont boost at all:
+```
+template:
+  - sensor:
+      - name: "PriceAnalyzer Custom"
+        unit_of_measurement: "C"
+        state: >-
+          {%set analyzer = states.sensor.priceanalyzer%}
+          {%set current_hour = analyzer.attributes.current_hour%}
+          {%set temp = analyzer.state | float %}
+          {{min(temp,0)}}
+```
