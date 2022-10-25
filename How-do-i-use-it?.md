@@ -1,3 +1,4 @@
+## Blueprints
 Using the blueprints, or create a new automation by yourself.
 This can also be used in NodeRed, if that's your cup of tea.
 
@@ -29,4 +30,45 @@ climate:
 
 ```
 
-I know, this Wiki was short. I'll expand it with some great tips.
+## Using the Hot water heater sensor as a Binary sensor
+
+The config can also be configured as binary on/off, if you don't have a temperature sensor on your water heater, like this: 
+
+```
+{
+	"default_temp": "on",
+	"five_most_expensive": "off",
+	"is_falling": "off",
+	"five_cheapest": "on",
+	"ten_cheapest": "on",
+	"low_price": "on",
+	"not_cheap_not_expensive": "on",
+	"min_price_for_day": "on"
+}
+```
+
+To get this sensor as a binary sensor, you can utilize a template binary sensor, like this:
+
+```
+template:
+  - binary_sensor:
+      - name: "Binary VVB Sensor"
+        state: >-
+          {{states('sensor.vvbsensor')}}
+```
+
+You can then toggle a switch controlling the hot water tank like this:
+
+```
+  - id: toggleVVB
+    alias: toggleVVB
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.binary_vvb_sensor
+    action:
+      - service: switch.turn_{{trigger.to_state.state}}
+        entity_id: switch.hot_water_tank
+```
+
+Keep in mind that without temperature sensors on the heater, a cold shower can occur.
+The blueprint will also not work for this setup, at the moment.
