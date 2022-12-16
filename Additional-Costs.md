@@ -26,6 +26,19 @@ Example for adding the difference between day and night for the grid price tarif
 {% endif %}
 ```
 
+Tensio full price:
+```
+{%set hour = now().hour%}
+{%set extra = 0.01%}
+{%set price = extra%}
+{%if hour > 21 or hour < 6%}
+  {%set price = price + 0.2839 %}
+{%else%}
+  {%set price = price + 0.3626 %}
+{% endif %}
+{{price | round(4)}}
+```
+
 Example for Agder Energi:
 ```
 {%set hour = now().hour%}
