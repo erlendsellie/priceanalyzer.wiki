@@ -1,5 +1,31 @@
 Additional Costs
-Add a template as additional costs, and PriceAnalyzer will also evaluate changes in grid price. This example is from MøreNett, where the Gridprice is cheaper at night:
+Add a template as additional costs, and PriceAnalyzer will also evaluate changes in grid price.
+
+
+Example with Tensio 2023 Grid prices, and Norways Subsidy which will be in effect from cirka september 2023:
+```yaml
+ {%set hour = now().hour%}
+ {%set month = now().month %}
+ {%set extra = 0.01%}
+ {% if month <= 3%}
+  {%if hour > 21 or hour < 6%}
+    {%set price = extra + 0.2145 %}
+  {%else%}
+    {%set price = extra + 0.3020 %}
+  {% endif %}
+{%else%}
+   {%if hour > 21 or hour < 6%}
+     {%set price = extra + 0.2980 %}
+   {%else%}
+     {%set price = extra + 0.3855 %}
+   {% endif %} 
+{% endif %} 
+
+{%set threshold_for_subsidy = 0.875%}
+{%set subsidy = max((current_price-threshold_for_subsidy)*0.9,0)%}
+
+{{(price - subsidy) | round(4)}}
+```
 
 
 See ArveVM's full documentation here:
