@@ -5,15 +5,13 @@ Add a template as additional costs, and PriceAnalyzer will also evaluate changes
 Example with Tensio 2023 Grid prices, and Norways Subsidy which will be in effect from cirka september 2023:
 ```yaml
  {%set hour = now().hour%}
- {%set month = now().month %}
  {%set extra = 0.02%}
- {% if month <= 3%}
   {%if hour > 21 or hour < 6%}
     {%set price = extra + 0.3068 %}
   {%else%}
     {%set price = extra + 0.4030 %}
   {% endif %}
-{% endif %} 
+
 
 {%set threshold_for_subsidy = 0.875%}
 {%set subsidy = max((current_price-threshold_for_subsidy)*0.9,0)%}
