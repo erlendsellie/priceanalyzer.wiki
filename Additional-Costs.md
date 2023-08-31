@@ -6,19 +6,13 @@ Example with Tensio 2023 Grid prices, and Norways Subsidy which will be in effec
 ```yaml
  {%set hour = now().hour%}
  {%set month = now().month %}
- {%set extra = 0.01%}
+ {%set extra = 0.02%}
  {% if month <= 3%}
   {%if hour > 21 or hour < 6%}
-    {%set price = extra + 0.2145 %}
+    {%set price = extra + 0.3068 %}
   {%else%}
-    {%set price = extra + 0.3020 %}
+    {%set price = extra + 0.4030 %}
   {% endif %}
-{%else%}
-   {%if hour > 21 or hour < 6%}
-     {%set price = extra + 0.2980 %}
-   {%else%}
-     {%set price = extra + 0.3855 %}
-   {% endif %} 
 {% endif %} 
 
 {%set threshold_for_subsidy = 0.875%}
