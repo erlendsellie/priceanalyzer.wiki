@@ -2,7 +2,7 @@ Additional Costs
 Add a template as additional costs, and PriceAnalyzer will also evaluate changes in grid price.
 
 
-Example with Tensio 2023 Grid prices, and Norways Subsidy which will be in effect from cirka september 2023:
+Example with Tensio 2023 Grid prices, and Norways Subsidy (needs at least 1.5 beta to work):
 ```yaml
  {%set hour = now().hour%}
  {%set extra = 0.02%}
