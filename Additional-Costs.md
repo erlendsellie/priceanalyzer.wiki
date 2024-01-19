@@ -2,15 +2,25 @@ Additional Costs
 Add a template as additional costs, and PriceAnalyzer will also evaluate changes in grid price.
 
 
-Example with Tensio 2023 Grid prices, and Norways Subsidy (needs at least 1.5 beta to work):
+Example with Tensio 2024 Grid prices, and Norways Subsidy (needs at least 1.5 beta to work):
 ```yaml
+ 
  {%set hour = now().hour%}
+ {% set month = now().month %}
  {%set extra = 0.02%}
+{% if month <= 3  %}
   {%if hour > 21 or hour < 6%}
-    {%set price = extra + 0.3068 %}
+    {%set price = extra + 0.2651 %}
   {%else%}
-    {%set price = extra + 0.4030 %}
+    {%set price = extra + 0.3989 %}
   {% endif %}
+{%else%}
+  {%if hour > 21 or hour < 6%}
+    {%set price = extra + 0.3518 %}
+  {%else%}
+    {%set price = extra + 0.4855 %}
+  {% endif %}
+{% endif %}
 
 
 {%set threshold_for_subsidy = 0.875%}
